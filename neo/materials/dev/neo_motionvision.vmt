@@ -4,14 +4,42 @@
 	//"$blurtexture" "_rt_SmallHDR0"
 	"$mvtexture" "dev/mvgrad"
 	"$noisetexture" "dev/noise"
+	
+	"$time" 0
+	"$rate"		30
 
 	"Proxies"
 	{
-		"TextureScroll"
+		"RealTime"
 		{
-			"texturescrollvar" "$noisetransform"
-			"texturescrollrate" 10
-			"texturescrollangle" 70
+			"resultVar" $time
+		}
+		
+		"Multiply"
+		{
+			"srcVar1" 	$time
+			"srcVar2" 	$rate
+			"resultVar" $time
+		}
+		
+		"Int"
+		{
+			"srcVar1"	$time
+			"resultVar" $time
+		}
+		
+		"UniformNoise"
+		{
+			"minVal"	0
+			"maxVal"	1
+			"seed"		$time
+			"resultVar"	$time
+		}
+		
+		"Equals"
+		{
+			"srcVar1" 	$time
+			"resultVar" $NOISETRANSFORM
 		}
 	}
 }
